@@ -18,9 +18,9 @@
 // 전역 window 객체에 명시적 할당하여 다른 스크립트에서 안전하게 접근 가능하도록 보장
 window.SAND_WHALE_CONFIG = {
   profile: {
-    name: '모래고래',
+    name: 'Sand Whale',
     bio: '반갑습니다. 김종욱입니다.',
-    intervalMs: 3500 // 프로필 사진 전환 시간 (밀리초, 3.5초)
+    intervalMs: 4200 // 프로필 애니메이션 장면 전환 시간 (밀리초, 4.2초)
   },
   groups: [
     {

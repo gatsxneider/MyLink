@@ -12,9 +12,9 @@
   // config.js에서 설정을 불러오거나 기본값 사용 (window 프로퍼티 및 스코프 식별자 모두 지원)
   const config = (window.SAND_WHALE_CONFIG || (typeof SAND_WHALE_CONFIG !== 'undefined' ? SAND_WHALE_CONFIG : null)) || {
     profile: {
-      name: '모래고래',
+      name: 'Sand Whale',
       bio: '반갑습니다. 김종욱입니다.',
-      intervalMs: 3500
+      intervalMs: 4200
     },
     groups: [
       {

@@ -1,6 +1,6 @@
-# 🐋 모래고래 (Sand Whale) - 링크 모음 페이지
+# 🐋 Sand Whale - 링크 모음 페이지
 
-신비로운 사막과 우주를 유영하는 **모래고래**의 공식 링크 모음(Link-in-bio) 웹페이지입니다.
+신비로운 사막과 스파이스 폭풍을 유영하는 **Sand Whale**의 공식 링크 모음(Link-in-bio) 웹페이지입니다.
 밝고 귀여운 파스텔 크림 & 소프트 스카이블루 테마와 그룹별(Personal, Products) 카드 레이아웃이 적용되어 있습니다.
 
 ---
@@ -18,9 +18,9 @@ CH03/
     │   ├── config.js        # 💡 [여기서 주소를 수정하세요!] 링크 및 그룹 설정 파일
     │   └── main.js          # 프로필 슬라이더, 그룹 렌더링 및 보안 링크 스크립트
     └── images/
-        ├── sand_whale_1.jpg # 노을빛 사막을 유영하는 2D 모래고래
-        ├── sand_whale_2.jpg # 은하수 밤하늘 별빛 2D 모래고래
-        ├── sand_whale_3.jpg # 오아시스 크리스탈 2D 모래고래
+        ├── sand_whale_arcane_1.jpg # 아케인풍 듄 Sand Whale 1 (노을 사막 부상)
+        ├── sand_whale_arcane_2.jpg # 아케인풍 듄 Sand Whale 2 (스파이스 폭풍 유영)
+        ├── sand_whale_arcane_3.jpg # 아케인풍 듄 Sand Whale 3 (두 개의 달 밤사막)
         ├── mail_2d.jpg      # 2D 편지봉투 메일 아이콘
         ├── youtube_2d.jpg   # 2D 유튜브 재생 아이콘
         ├── instagram_2d.jpg # 2D 인스타그램 카메라 아이콘
@@ -38,9 +38,9 @@ CH03/
 ```javascript
 window.SAND_WHALE_CONFIG = {
   profile: {
-    name: '모래고래',
+    name: 'Sand Whale',
     bio: '반갑습니다. 김종욱입니다.',
-    intervalMs: 3500 // 프로필 사진 전환 속도 (3.5초)
+    intervalMs: 4200 // 프로필 애니메이션 전환 속도 (4.2초)
   },
   groups: [
     {

@@ -20,11 +20,11 @@
     form-action 'self';
   ">
 
-  <title>모래고래 | Sand Whale</title>
-  <meta name="description" content="모래고래의 공식 링크 모음 페이지입니다. 반갑습니다!">
+  <title>Sand Whale</title>
+  <meta name="description" content="Sand Whale의 공식 링크 모음 페이지입니다.">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=20260920">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261228_v5">
 </head>
 <body>
 
@@ -33,25 +33,34 @@
     <!-- 1. 프로필 영역 (순서: 프로필 이미지 -> 이름 -> 한줄 소개) -->
     <header class="profile-section" aria-label="프로필 정보">
       
-      <!-- [1] 프로필 이미지 (3개 이미지 부드러운 전환) -->
-      <div class="profile-avatar-frame" title="클릭하면 다음 이미지로 전환됩니다" role="region" aria-label="모래고래 프로필 사진 슬라이더">
+      <!-- [1] 프로필 이미지 (3개 아케인풍 Sand Whale 이미지 시네마틱 애니메이션 전환) -->
+      <div class="profile-avatar-frame" title="클릭하면 다음 장면으로 전환됩니다" role="region" aria-label="Sand Whale 애니메이션 프로필 슬라이더">
         <div class="profile-slider" id="profileSlider">
-          <img src="assets/images/sand_whale_1.jpg" alt="귀여운 2D 모래고래 캐릭터 1 - 따뜻한 노을 사막" class="profile-slide active" id="slide-0">
-          <img src="assets/images/sand_whale_2.jpg" alt="귀여운 2D 모래고래 캐릭터 2 - 은하수 밤하늘 별빛" class="profile-slide" id="slide-1">
-          <img src="assets/images/sand_whale_3.jpg" alt="귀여운 2D 모래고래 캐릭터 3 - 오아시스 크리스탈" class="profile-slide" id="slide-2">
+          <img src="assets/images/sand_whale_arcane_1.jpg" alt="아케인풍 듄 모티브 Sand Whale 1 - 노을 사막을 가르는 부상" class="profile-slide slide-motion-1 active" id="slide-0">
+          <img src="assets/images/sand_whale_arcane_2.jpg" alt="아케인풍 듄 모티브 Sand Whale 2 - 스파이스 폭풍 속 유영" class="profile-slide slide-motion-2" id="slide-1">
+          <img src="assets/images/sand_whale_arcane_3.jpg" alt="아케인풍 듄 모티브 Sand Whale 3 - 두 개의 달 아래 밤사막의 리바이어던" class="profile-slide slide-motion-3" id="slide-2">
+          <!-- 떠다니는 스파이스 & 마법공학 입자 오버레이 -->
+          <div class="spice-particles" aria-hidden="true">
+            <span class="spice-mote mote-1"></span>
+            <span class="spice-mote mote-2"></span>
+            <span class="spice-mote mote-3"></span>
+            <span class="spice-mote mote-4"></span>
+            <span class="spice-mote mote-5"></span>
+            <span class="spice-mote mote-6"></span>
+          </div>
         </div>
       </div>
 
       <!-- 슬라이드 인디케이터 (3개 점) -->
       <div class="profile-indicators" role="tablist" aria-label="프로필 이미지 선택">
-        <button type="button" class="indicator-dot active" data-index="0" role="tab" aria-selected="true" aria-label="1번째 이미지 보기"></button>
-        <button type="button" class="indicator-dot" data-index="1" role="tab" aria-selected="false" aria-label="2번째 이미지 보기"></button>
-        <button type="button" class="indicator-dot" data-index="2" role="tab" aria-selected="false" aria-label="3번째 이미지 보기"></button>
+        <button type="button" class="indicator-dot active" data-index="0" role="tab" aria-selected="true" aria-label="1번째 장면 보기"></button>
+        <button type="button" class="indicator-dot" data-index="1" role="tab" aria-selected="false" aria-label="2번째 장면 보기"></button>
+        <button type="button" class="indicator-dot" data-index="2" role="tab" aria-selected="false" aria-label="3번째 장면 보기"></button>
       </div>
 
       <!-- [2] 이름 -->
       <h1 class="profile-name">
-        모래고래
+        Sand Whale
         <span class="badge-symbol" title="인증">✦</span>
       </h1>
 
@@ -181,7 +190,7 @@
 
     <!-- 푸터 -->
     <footer class="page-footer">
-      <p>© 2026 <span>모래고래</span>. All rights reserved.</p>
+      <p>© 2026 <span>Sand Whale</span>. All rights reserved.</p>
     </footer>
 
   </main>
@@ -193,8 +202,8 @@
       <div class="modal-badge">
         <span class="modal-badge-icon">✨</span> 환영합니다
       </div>
-      <h2 id="modalTitle" class="modal-title">모래고래를 찾아오신 걸 환영합니다</h2>
-      <p class="modal-description">모래고래의 공식 채널과 소식을 한곳에서 만나보세요!</p>
+      <h2 id="modalTitle" class="modal-title">Sand Whale에 오신 걸 환영합니다</h2>
+      <p class="modal-description">Sand Whale의 공식 채널과 프로젝트를 한곳에서 만나보세요!</p>
       <div class="modal-actions">
         <button type="button" class="modal-close-btn" id="modalCloseBtn">닫기</button>
       </div>
@@ -208,7 +217,7 @@
   </div>
 
   <!-- JavaScript Config & Logic -->
-  <script src="assets/js/config.js?v=20261228_v4"></script>
-  <script src="assets/js/main.js?v=20261228_v4"></script>
+  <script src="assets/js/config.js?v=20261228_v5"></script>
+  <script src="assets/js/main.js?v=20261228_v5"></script>
 </body>
 </html>

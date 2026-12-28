@@ -114,23 +114,51 @@ body::after {
   margin-bottom: 2.5rem;
 }
 
-/* Profile Image Wrapper with soft pastel glowing border */
+/* Profile Image Wrapper with Dune Spice Gold × Arcane Hextech Cyan animated ring */
 .profile-avatar-frame {
   position: relative;
-  width: 130px;
-  height: 130px;
-  margin-bottom: 1.25rem;
+  width: 180px;
+  height: 180px;
+  margin-bottom: 1.35rem;
   border-radius: 50%;
-  padding: 4px;
-  background: linear-gradient(135deg, #bae6fd, #7dd3fc, #c4b5fd);
-  box-shadow: 0 8px 25px rgba(125, 211, 252, 0.35), 0 2px 8px rgba(148, 163, 184, 0.15);
+  padding: 5px;
+  background: linear-gradient(135deg, #f59e0b, #38bdf8, #0284c7, #fbbf24);
+  box-shadow:
+    0 12px 32px rgba(56, 189, 248, 0.3),
+    0 6px 20px rgba(245, 158, 11, 0.22),
+    0 2px 8px rgba(15, 23, 42, 0.12);
   cursor: pointer;
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+  overflow: visible;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.45s ease;
+  animation: avatarFloat 6s ease-in-out infinite;
+}
+
+.profile-avatar-frame::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(251, 191, 36, 0.85),
+    rgba(56, 189, 248, 0.9),
+    rgba(14, 165, 233, 0.35),
+    rgba(245, 158, 11, 0.85),
+    rgba(56, 189, 248, 0.9),
+    rgba(251, 191, 36, 0.85)
+  );
+  filter: blur(8px);
+  opacity: 0.6;
+  z-index: -1;
+  animation: ringOrbit 9s linear infinite;
 }
 
 .profile-avatar-frame:hover {
-  transform: scale(1.04);
-  box-shadow: 0 12px 30px rgba(56, 189, 248, 0.45), 0 4px 12px rgba(148, 163, 184, 0.2);
+  transform: scale(1.05) translateY(-2px);
+  box-shadow:
+    0 16px 38px rgba(56, 189, 248, 0.42),
+    0 8px 24px rgba(245, 158, 11, 0.32),
+    0 4px 12px rgba(15, 23, 42, 0.16);
 }
 
 .profile-slider {
@@ -139,7 +167,8 @@ body::after {
   height: 100%;
   border-radius: 50%;
   overflow: hidden;
-  background-color: #f1f5f9;
+  background-color: #0f172a;
+  box-shadow: inset 0 0 18px rgba(15, 23, 42, 0.45);
 }
 
 .profile-slide {
@@ -151,15 +180,188 @@ body::after {
   object-fit: cover;
   object-position: center;
   opacity: 0;
-  transform: scale(1.08);
-  transition: opacity 1.2s ease-in-out, transform 1.2s ease-in-out;
+  transform: scale(1.12);
+  transition: opacity 1.1s ease-in-out;
   pointer-events: none;
+  will-change: transform, opacity;
 }
 
 .profile-slide.active {
   opacity: 1;
-  transform: scale(1);
   pointer-events: auto;
+}
+
+.profile-slide.active.slide-motion-1 {
+  animation: whaleSwim1 5.2s ease-in-out infinite alternate;
+}
+
+.profile-slide.active.slide-motion-2 {
+  animation: whaleSwim2 5.2s ease-in-out infinite alternate;
+}
+
+.profile-slide.active.slide-motion-3 {
+  animation: whaleSwim3 5.2s ease-in-out infinite alternate;
+}
+
+/* Spice & Hextech Particle Overlay inside Avatar */
+.spice-particles {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+  background: radial-gradient(circle at 50% 50%, transparent 62%, rgba(15, 23, 42, 0.28) 100%);
+}
+
+.spice-mote {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.mote-1 {
+  width: 4px;
+  height: 4px;
+  left: 22%;
+  bottom: 14%;
+  background: #fde68a;
+  box-shadow: 0 0 8px #f59e0b;
+  animation: spiceDrift 4.2s ease-in-out infinite 0s;
+}
+
+.mote-2 {
+  width: 3px;
+  height: 3px;
+  left: 68%;
+  bottom: 20%;
+  background: #7dd3fc;
+  box-shadow: 0 0 8px #38bdf8;
+  animation: spiceDrift 3.8s ease-in-out infinite 0.9s;
+}
+
+.mote-3 {
+  width: 4.5px;
+  height: 4.5px;
+  left: 46%;
+  bottom: 10%;
+  background: #fcd34d;
+  box-shadow: 0 0 9px #f59e0b;
+  animation: spiceDrift 4.8s ease-in-out infinite 1.7s;
+}
+
+.mote-4 {
+  width: 3px;
+  height: 3px;
+  left: 78%;
+  bottom: 30%;
+  background: #bae6fd;
+  box-shadow: 0 0 7px #38bdf8;
+  animation: spiceDrift 4.0s ease-in-out infinite 2.4s;
+}
+
+.mote-5 {
+  width: 3.5px;
+  height: 3.5px;
+  left: 30%;
+  bottom: 26%;
+  background: #7dd3fc;
+  box-shadow: 0 0 8px #0ea5e9;
+  animation: spiceDrift 4.5s ease-in-out infinite 3.1s;
+}
+
+.mote-6 {
+  width: 3px;
+  height: 3px;
+  left: 58%;
+  bottom: 16%;
+  background: #fef08a;
+  box-shadow: 0 0 8px #eab308;
+  animation: spiceDrift 3.6s ease-in-out infinite 1.2s;
+}
+
+@keyframes avatarFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ringOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes whaleSwim1 {
+  0% {
+    transform: scale(1.04) translate(-2%, 2%);
+  }
+  100% {
+    transform: scale(1.14) translate(2%, -3%);
+  }
+}
+
+@keyframes whaleSwim2 {
+  0% {
+    transform: scale(1.06) translate(3%, 1%);
+  }
+  100% {
+    transform: scale(1.15) translate(-3%, -2%);
+  }
+}
+
+@keyframes whaleSwim3 {
+  0% {
+    transform: scale(1.05) translate(-2%, -1%);
+  }
+  100% {
+    transform: scale(1.13) translate(2%, 2%);
+  }
+}
+
+@keyframes spiceDrift {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  75% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(14px, -58px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .profile-avatar-frame {
+    width: 164px;
+    height: 164px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-avatar-frame,
+  .profile-avatar-frame::before,
+  .profile-slide.active.slide-motion-1,
+  .profile-slide.active.slide-motion-2,
+  .profile-slide.active.slide-motion-3,
+  .spice-mote {
+    animation: none;
+  }
+  .profile-slide.active {
+    transform: scale(1);
+  }
 }
 
 /* Dots indicator for the 3 images */
