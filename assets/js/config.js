@@ -19,7 +19,7 @@
 window.SAND_WHALE_CONFIG = {
   profile: {
     name: '모래고래',
-    bio: '반갑습니다',
+    bio: '반갑습니다. 김종욱입니다.',
     intervalMs: 3500 // 프로필 사진 전환 시간 (밀리초, 3.5초)
   },
   groups: [
@@ -27,6 +27,14 @@ window.SAND_WHALE_CONFIG = {
       id: 'products',
       title: 'Products',
       links: [
+        {
+          id: 'tradersq',
+          title: 'TradersQ',
+          desc: '스마트한 트레이딩 인사이트와 분석 플랫폼',
+          url: 'https://traders-q.vercel.app/',
+          icon: 'assets/images/tradersq_2d.svg',
+          alt: '귀여운 2D TradersQ 차트와 코인 아이콘'
+        },
         {
           id: 'cozy-book-club',
           title: '코지 독서 클럽',

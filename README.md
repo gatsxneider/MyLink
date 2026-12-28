@@ -24,6 +24,7 @@ CH03/
         ├── mail_2d.jpg      # 2D 편지봉투 메일 아이콘
         ├── youtube_2d.jpg   # 2D 유튜브 재생 아이콘
         ├── instagram_2d.jpg # 2D 인스타그램 카메라 아이콘
+        ├── tradersq_2d.svg  # 2D TradersQ 차트와 코인 아이콘
         ├── book_2d.jpg      # 2D 코지 독서 클럽 책과 찻잔 아이콘
         └── market_2d.jpg    # 2D 감자 마켓 쇼핑카트 아이콘
 ```
@@ -38,7 +39,7 @@ CH03/
 window.SAND_WHALE_CONFIG = {
   profile: {
     name: '모래고래',
-    bio: '반갑습니다',
+    bio: '반갑습니다. 김종욱입니다.',
     intervalMs: 3500 // 프로필 사진 전환 속도 (3.5초)
   },
   groups: [
@@ -46,6 +47,13 @@ window.SAND_WHALE_CONFIG = {
       id: 'products',
       title: 'Products',
       links: [
+        {
+          id: 'tradersq',
+          title: 'TradersQ',
+          desc: '스마트한 트레이딩 인사이트와 분석 플랫폼',
+          url: 'https://traders-q.vercel.app/',
+          icon: 'assets/images/tradersq_2d.svg'
+        },
         {
           id: 'cozy-book-club',
           title: '코지 독서 클럽',
