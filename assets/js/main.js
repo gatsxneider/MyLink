@@ -326,47 +326,6 @@
   }
 
   /* ==========================================================================
-     최신 소식 팝업 모달 (보안 및 접근성 친화적 제어)
-     - 페이지 첫 진입 시 모달 표시
-     - 닫기 버튼, X 버튼, 배경 오버레이 클릭, Escape 키 누를 시 닫힘
-     - CSP 준수: addEventListener로 안전하게 등록
-     ========================================================================== */
-  function initNewsModal() {
-    const modal = document.getElementById('newsModal');
-    const closeBtn = document.getElementById('modalCloseBtn');
-    const closeIconBtn = document.getElementById('modalCloseIconBtn');
-
-    if (!modal) return;
-
-    function closeModal() {
-      modal.classList.add('hidden');
-      modal.setAttribute('aria-hidden', 'true');
-    }
-
-    if (closeBtn) {
-      closeBtn.addEventListener('click', closeModal);
-    }
-
-    if (closeIconBtn) {
-      closeIconBtn.addEventListener('click', closeModal);
-    }
-
-    // 어두운 배경(오버레이) 클릭 시 팝업 닫기
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        closeModal();
-      }
-    });
-
-    // 키보드 접근성: ESC 키를 누르면 팝업 닫기
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-        closeModal();
-      }
-    });
-  }
-
-  /* ==========================================================================
      프로필 정보 안전한 동기화 (Anti-XSS textContent 사용)
      ========================================================================== */
   function initProfileInfo() {
@@ -383,7 +342,6 @@
      ========================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
     initProfileInfo();
-    initNewsModal();
     initProfileSlider();
     renderLinks();
   });

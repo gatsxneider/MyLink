@@ -1,32 +1,37 @@
 /* ==========================================================================
-   Sand Whale (모래고래) - Link Collection Page Styles
-   Theme: Bright, Cute & Soft Pastel Cream Glassmorphism
+   Sand Whale - Link Collection Page Styles
+   Theme: Dune × Arcane Obsidian Desert Glassmorphism
+   - Deep Desert Night Canvas with Spice Gold & Hextech Cyan Ambient Glows
+   - Enlarged Animated Sand Whale Portal Avatar
+   - Architectural Frosted Glass Link Cards
    ========================================================================== */
 
 :root {
-  /* 배경: 부드러운 크림 & 연한 파스텔 하늘빛 그라데이션 */
-  --bg-gradient: linear-gradient(155deg, #fdfbf7 0%, #f7f9fd 45%, #eef6fc 100%);
-  --pastel-glow-sky: rgba(186, 230, 253, 0.45);
-  --pastel-glow-peach: rgba(254, 215, 170, 0.25);
-  
-  /* 카드 색상 */
-  --card-bg: #ffffff;
-  --card-border: rgba(226, 232, 240, 0.9);
-  --card-hover-bg: #ffffff;
-  --card-hover-border: rgba(125, 211, 252, 0.75);
+  /* 배경: 듄 밤사막 옵시디언 & 미드나잇 인디고 */
+  --bg-base: #070b14;
+  --bg-gradient: radial-gradient(circle at 50% 0%, #131f38 0%, #0a101f 48%, #070a12 100%);
+  --glow-hextech: rgba(56, 189, 248, 0.22);
+  --glow-spice: rgba(245, 158, 11, 0.16);
 
-  /* 텍스트 가독성 색상 (밝은 배경 전용) */
-  --text-primary: #1e293b;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  
-  /* 포인트 색상: 부드럽고 연한 파스텔 하늘색 */
-  --accent-sky: #38bdf8;
-  --accent-sky-soft: #7dd3fc;
-  --accent-sky-deep: #0284c7;
-  
+  /* 카드 색상: 옵시디언 글래스 */
+  --card-bg: rgba(15, 23, 42, 0.66);
+  --card-bg-hover: rgba(20, 32, 56, 0.84);
+  --card-border: rgba(148, 163, 184, 0.16);
+  --card-border-hover: rgba(56, 189, 248, 0.55);
+
+  /* 텍스트 가독성 색상 (다크 배경 고대비 WCAG AA+) */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  /* 포인트 색상: 스파이스 골드 & 마법공학 시안 */
+  --accent-gold: #fbbf24;
+  --accent-gold-soft: #fde68a;
+  --accent-cyan: #38bdf8;
+  --accent-cyan-soft: #7dd3fc;
+
   --font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
-  --transition-smooth: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *, *::before, *::after {
@@ -38,62 +43,74 @@
 html, body {
   min-height: 100%;
   font-family: var(--font-family);
-  background: var(--bg-gradient);
+  background-color: var(--bg-base);
+  background-image: var(--bg-gradient);
   background-attachment: fixed;
   color: var(--text-primary);
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 3rem 1.25rem 4rem;
+  padding: 3.25rem 1.25rem 4rem;
   overflow-x: hidden;
   position: relative;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Ambient soft pastel glow in background */
+/* Top Hextech Cyan Ambient Aura */
 body::before {
   content: "";
   position: fixed;
-  top: -15%;
+  top: -18%;
   left: 50%;
   transform: translateX(-50%);
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, var(--pastel-glow-sky) 0%, rgba(224, 242, 254, 0.35) 45%, transparent 70%);
-  filter: blur(70px);
+  width: 680px;
+  height: 520px;
+  background: radial-gradient(
+    ellipse at center,
+    var(--glow-hextech) 0%,
+    rgba(14, 165, 233, 0.08) 45%,
+    transparent 72%
+  );
+  filter: blur(75px);
   z-index: 0;
   pointer-events: none;
-  animation: pulseGlow 12s ease-in-out infinite alternate;
+  animation: pulseAura 12s ease-in-out infinite alternate;
 }
 
+/* Bottom Dune Spice Gold Horizon Glow */
 body::after {
   content: "";
   position: fixed;
-  bottom: -20%;
-  right: -10%;
-  width: 500px;
+  bottom: -22%;
+  right: -12%;
+  width: 580px;
   height: 500px;
-  background: radial-gradient(circle, var(--pastel-glow-peach) 0%, transparent 65%);
-  filter: blur(80px);
+  background: radial-gradient(
+    circle,
+    var(--glow-spice) 0%,
+    rgba(217, 119, 6, 0.06) 48%,
+    transparent 72%
+  );
+  filter: blur(85px);
   z-index: 0;
   pointer-events: none;
 }
 
-@keyframes pulseGlow {
+@keyframes pulseAura {
   0% {
-    transform: translateX(-50%) scale(0.95);
-    opacity: 0.7;
+    transform: translateX(-50%) scale(0.94);
+    opacity: 0.72;
   }
   100% {
-    transform: translateX(-50%) scale(1.1);
+    transform: translateX(-50%) scale(1.08);
     opacity: 1;
   }
 }
 
-/* Main Container (Mobile First Bio Link standard width: max 460px) */
+/* Main Container */
 .page-container {
   width: 100%;
-  max-width: 460px;
+  max-width: 470px;
   margin: 0 auto;
   position: relative;
   z-index: 1;
@@ -111,22 +128,22 @@ body::after {
   align-items: center;
   text-align: center;
   width: 100%;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.6rem;
 }
 
-/* Profile Image Wrapper with Dune Spice Gold × Arcane Hextech Cyan animated ring */
+/* Enlarged Animated Sand Whale Portal Avatar */
 .profile-avatar-frame {
   position: relative;
-  width: 180px;
-  height: 180px;
-  margin-bottom: 1.35rem;
+  width: 184px;
+  height: 184px;
+  margin-bottom: 1.45rem;
   border-radius: 50%;
-  padding: 5px;
-  background: linear-gradient(135deg, #f59e0b, #38bdf8, #0284c7, #fbbf24);
+  padding: 4px;
+  background: linear-gradient(135deg, #f59e0b 0%, #fde68a 26%, #38bdf8 64%, #0284c7 100%);
   box-shadow:
-    0 12px 32px rgba(56, 189, 248, 0.3),
-    0 6px 20px rgba(245, 158, 11, 0.22),
-    0 2px 8px rgba(15, 23, 42, 0.12);
+    0 16px 44px rgba(56, 189, 248, 0.28),
+    0 8px 26px rgba(245, 158, 11, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
   cursor: pointer;
   overflow: visible;
   transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.45s ease;
@@ -136,29 +153,29 @@ body::after {
 .profile-avatar-frame::before {
   content: "";
   position: absolute;
-  inset: -3px;
+  inset: -6px;
   border-radius: 50%;
   background: conic-gradient(
     from 0deg,
     rgba(251, 191, 36, 0.85),
     rgba(56, 189, 248, 0.9),
-    rgba(14, 165, 233, 0.35),
-    rgba(245, 158, 11, 0.85),
+    rgba(14, 165, 233, 0.25),
+    rgba(245, 158, 11, 0.8),
     rgba(56, 189, 248, 0.9),
     rgba(251, 191, 36, 0.85)
   );
-  filter: blur(8px);
-  opacity: 0.6;
+  filter: blur(12px);
+  opacity: 0.52;
   z-index: -1;
-  animation: ringOrbit 9s linear infinite;
+  animation: ringOrbit 10s linear infinite;
 }
 
 .profile-avatar-frame:hover {
-  transform: scale(1.05) translateY(-2px);
+  transform: scale(1.045) translateY(-2px);
   box-shadow:
-    0 16px 38px rgba(56, 189, 248, 0.42),
-    0 8px 24px rgba(245, 158, 11, 0.32),
-    0 4px 12px rgba(15, 23, 42, 0.16);
+    0 20px 52px rgba(56, 189, 248, 0.38),
+    0 10px 32px rgba(245, 158, 11, 0.28),
+    0 0 0 1px rgba(254, 243, 199, 0.28);
 }
 
 .profile-slider {
@@ -167,8 +184,8 @@ body::after {
   height: 100%;
   border-radius: 50%;
   overflow: hidden;
-  background-color: #0f172a;
-  box-shadow: inset 0 0 18px rgba(15, 23, 42, 0.45);
+  background-color: #0b1120;
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.55);
 }
 
 .profile-slide {
@@ -211,7 +228,7 @@ body::after {
   pointer-events: none;
   overflow: hidden;
   z-index: 2;
-  background: radial-gradient(circle at 50% 50%, transparent 62%, rgba(15, 23, 42, 0.28) 100%);
+  background: radial-gradient(circle at 50% 50%, transparent 60%, rgba(7, 11, 20, 0.36) 100%);
 }
 
 .spice-mote {
@@ -332,10 +349,10 @@ body::after {
     opacity: 0;
   }
   25% {
-    opacity: 0.9;
+    opacity: 0.92;
   }
   75% {
-    opacity: 0.7;
+    opacity: 0.72;
   }
   100% {
     transform: translate(14px, -58px) scale(1.15);
@@ -343,33 +360,12 @@ body::after {
   }
 }
 
-@media (max-width: 420px) {
-  .profile-avatar-frame {
-    width: 164px;
-    height: 164px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .profile-avatar-frame,
-  .profile-avatar-frame::before,
-  .profile-slide.active.slide-motion-1,
-  .profile-slide.active.slide-motion-2,
-  .profile-slide.active.slide-motion-3,
-  .spice-mote {
-    animation: none;
-  }
-  .profile-slide.active {
-    transform: scale(1);
-  }
-}
-
-/* Dots indicator for the 3 images */
+/* Dots indicator for the 3 scenes */
 .profile-indicators {
   display: flex;
   gap: 8px;
-  margin-top: -0.25rem;
-  margin-bottom: 1.1rem;
+  margin-top: -0.2rem;
+  margin-bottom: 1.2rem;
 }
 
 .indicator-dot {
@@ -379,140 +375,173 @@ body::after {
   border: none;
   padding: 0;
   background-color: rgba(148, 163, 184, 0.35);
-  transition: all 0.3s ease;
+  transition: all 0.35s ease;
   cursor: pointer;
 }
 
-.indicator-dot.active {
-  width: 18px;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #7dd3fc, #38bdf8);
-  box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+.indicator-dot:hover {
+  background-color: rgba(251, 191, 36, 0.65);
 }
 
-/* Profile Name */
+.indicator-dot.active {
+  width: 22px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #fbbf24, #38bdf8);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+}
+
+/* Profile Name - Dune Gold to Ice White Metallic Display */
 .profile-name {
-  font-size: 1.65rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #0f172a;
-  margin-bottom: 0.5rem;
-  display: flex;
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.65rem;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  background: linear-gradient(135deg, #fef3c7 0%, #ffffff 48%, #bae6fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(56, 189, 248, 0.2));
 }
 
 .profile-name .badge-symbol {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
-  font-size: 0.85rem;
-  color: var(--accent-sky-deep);
+  font-size: 1rem;
+  color: var(--accent-gold);
+  filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.65));
 }
 
-/* Profile Bio (한줄 소개) */
+/* Profile Bio (한줄 소개) - Obsidian Frosted Pill */
 .profile-bio {
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.5;
   color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  padding: 0.45rem 1.2rem;
-  border-radius: 20px;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 2px 10px rgba(148, 163, 184, 0.12);
-  letter-spacing: 0.01em;
+  background: rgba(15, 23, 42, 0.58);
+  border: 1px solid rgba(251, 191, 36, 0.22);
+  padding: 0.5rem 1.3rem;
+  border-radius: 9999px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  letter-spacing: 0.015em;
 }
 
 /* ==========================================================================
-   LINKS SECTION & GROUPS (Personal, Products)
+   LINKS SECTION & GROUPS (Products, Personal)
    ========================================================================== */
 .links-section {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 2rem;
 }
 
-/* Link Group Container */
 .link-group {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.85rem;
 }
 
-/* Group Header Badge */
+/* Architectural Dune × Arcane Group Header */
 .group-header {
   display: flex;
   align-items: center;
-  padding: 0 0.35rem;
+  gap: 12px;
+  padding: 0 0.25rem;
+}
+
+.group-header::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.32), rgba(56, 189, 248, 0.12), transparent);
 }
 
 .group-title {
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent-sky-deep);
-  background: rgba(224, 242, 254, 0.8);
-  border: 1px solid rgba(125, 211, 252, 0.6);
-  padding: 0.25rem 0.85rem;
-  border-radius: 9999px;
+  color: var(--accent-gold-soft);
   display: inline-flex;
   align-items: center;
-  box-shadow: 0 2px 6px rgba(125, 211, 252, 0.15);
+  gap: 6px;
+}
+
+.group-title::before {
+  content: "✦";
+  font-size: 0.65rem;
+  color: var(--accent-cyan);
 }
 
 /* Group Cards List */
 .group-cards {
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 0.9rem;
   width: 100%;
 }
 
-/* Individual Link Card - White base, rounded, soft floating shadow */
+/* Individual Link Card - Obsidian Frosted Glass */
 .link-card {
   display: flex;
   align-items: center;
   width: 100%;
-  padding: 1rem 1.25rem;
+  padding: 0.95rem 1.15rem;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 22px;
+  border-radius: 20px;
   text-decoration: none;
   color: inherit;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   transition: var(--transition-smooth);
   position: relative;
   overflow: hidden;
-  box-shadow: 0 6px 20px rgba(148, 163, 184, 0.12), 0 2px 6px rgba(148, 163, 184, 0.06);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
   cursor: pointer;
 }
 
-/* Subtle sheen on hover */
+/* Luminous Gold-Cyan Sheen Sweep on Hover */
 .link-card::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(224, 242, 254, 0.4), transparent);
-  transform: translateX(-100%);
-  transition: transform 0.6s ease;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(251, 191, 36, 0.08) 45%,
+    rgba(56, 189, 248, 0.14) 55%,
+    transparent 80%
+  );
+  transform: translateX(-110%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
 }
 
 .link-card:hover::before {
-  transform: translateX(100%);
+  transform: translateX(110%);
 }
 
-.link-card:hover, .link-card:focus-visible {
-  transform: translateY(-4px) scale(1.01);
-  background: var(--card-hover-bg);
-  border-color: var(--card-hover-border);
-  box-shadow: 0 14px 28px rgba(125, 211, 252, 0.22), 0 4px 10px rgba(148, 163, 184, 0.1);
+.link-card:hover,
+.link-card:focus-visible {
+  transform: translateY(-3px) scale(1.01);
+  background: var(--card-bg-hover);
+  border-color: var(--card-border-hover);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.45),
+    0 0 22px rgba(56, 189, 248, 0.16),
+    inset 0 1px 0 rgba(254, 243, 199, 0.16);
   outline: none;
 }
 
@@ -520,25 +549,26 @@ body::after {
   transform: translateY(-1px) scale(0.995);
 }
 
-/* Link Representative Image */
+/* Link Representative Icon Thumbnail */
 .link-thumb-wrapper {
   flex-shrink: 0;
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f8fafc;
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  box-shadow: 0 2px 8px rgba(148, 163, 184, 0.12);
-  margin-right: 1.1rem;
-  transition: transform 0.3s ease;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+  margin-right: 1.05rem;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease;
 }
 
 .link-card:hover .link-thumb-wrapper {
-  transform: scale(1.08) rotate(2deg);
+  transform: scale(1.07) rotate(-1.5deg);
+  border-color: rgba(251, 191, 36, 0.55);
 }
 
 .link-thumb {
@@ -555,65 +585,86 @@ body::after {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 3px;
+  gap: 4px;
 }
 
 .link-title {
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-size: 1.03rem;
+  font-weight: 650;
   color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   letter-spacing: -0.01em;
-  transition: color 0.2s ease;
+  transition: color 0.25s ease;
 }
 
 .link-card:hover .link-title {
-  color: var(--accent-sky-deep);
+  color: var(--accent-cyan-soft);
 }
 
 .link-description {
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   font-weight: 400;
-  line-height: 1.3;
+  line-height: 1.35;
+  transition: color 0.25s ease;
 }
 
-/* Link Arrow Chevron */
+.link-card:hover .link-description {
+  color: var(--text-secondary);
+}
+
+/* Link Arrow Chevron in Subtle Glass Circle */
 .link-arrow {
   flex-shrink: 0;
   margin-left: 0.75rem;
-  width: 20px;
-  height: 20px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #94a3b8;
-  transition: transform 0.3s ease, color 0.3s ease;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: var(--text-muted);
+  transition: transform 0.3s ease, color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .link-card:hover .link-arrow {
   transform: translateX(3px);
-  color: var(--accent-sky-deep);
+  color: var(--accent-gold);
+  background: rgba(251, 191, 36, 0.1);
+  border-color: rgba(251, 191, 36, 0.35);
 }
 
 /* ==========================================================================
-   FOOTER & SAFE INTERACTION
+   FOOTER & TOAST NOTICE
    ========================================================================== */
 .page-footer {
-  margin-top: 3rem;
+  width: 100%;
+  margin-top: 3.2rem;
   text-align: center;
-  font-size: 0.82rem;
-  color: #94a3b8;
-  letter-spacing: 0.04em;
+  font-size: 0.8rem;
+  color: #64748b;
+  letter-spacing: 0.05em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer-divider {
+  width: 72px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.45), rgba(56, 189, 248, 0.45), transparent);
 }
 
 .page-footer span {
-  color: var(--accent-sky-deep);
+  color: var(--accent-gold-soft);
   font-weight: 600;
 }
 
@@ -623,13 +674,15 @@ body::after {
   bottom: 2rem;
   left: 50%;
   transform: translateX(-50%) translateY(100px);
-  background: #ffffff;
-  border: 1px solid rgba(186, 230, 253, 0.9);
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.45);
   color: var(--text-primary);
   padding: 0.85rem 1.4rem;
   border-radius: 16px;
-  font-size: 0.9rem;
-  box-shadow: 0 10px 30px rgba(148, 163, 184, 0.2), 0 0 15px rgba(125, 211, 252, 0.2);
+  font-size: 0.88rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 18px rgba(56, 189, 248, 0.2);
   opacity: 0;
   pointer-events: none;
   transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.35s ease;
@@ -648,147 +701,57 @@ body::after {
 }
 
 .toast-icon {
-  font-size: 1.15rem;
+  font-size: 1rem;
+  color: var(--accent-gold);
 }
 
 /* Accessibility & Focus styles */
-a:focus-visible, button:focus-visible {
-  outline: 2px solid var(--accent-sky);
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-cyan);
   outline-offset: 3px;
 }
 
 /* ==========================================================================
-   POPUP MODAL (최신 소식 팝업 창 - 밝고 귀여운 파스텔 테마)
-   - 뒤쪽 배경 부드럽게 어두워짐
-   - 흰 바탕의 둥근 모달 카드
-   - 부드러운 파스텔 하늘색 버튼 및 배지
+   RESPONSIVE & REDUCED MOTION
    ========================================================================== */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(15, 23, 42, 0.38);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2000;
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s ease;
-  padding: 1.5rem;
+@media (max-width: 420px) {
+  html, body {
+    padding: 2.5rem 1rem 3.5rem;
+  }
+
+  .profile-avatar-frame {
+    width: 166px;
+    height: 166px;
+  }
+
+  .profile-name {
+    font-size: 1.65rem;
+  }
+
+  .link-card {
+    padding: 0.88rem 1rem;
+  }
+
+  .link-thumb-wrapper {
+    width: 48px;
+    height: 48px;
+    margin-right: 0.9rem;
+  }
 }
 
-.modal-overlay.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .profile-avatar-frame,
+  .profile-avatar-frame::before,
+  .profile-slide.active.slide-motion-1,
+  .profile-slide.active.slide-motion-2,
+  .profile-slide.active.slide-motion-3,
+  .spice-mote {
+    animation: none;
+  }
 
-.modal-card {
-  position: relative;
-  width: 100%;
-  max-width: 380px;
-  background: #ffffff;
-  border: 1px solid rgba(186, 230, 253, 0.8);
-  border-radius: 24px;
-  padding: 2.2rem 1.8rem 1.8rem;
-  text-align: center;
-  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12), 0 0 25px rgba(125, 211, 252, 0.2);
-  transform: scale(1) translateY(0);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  .profile-slide.active {
+    transform: scale(1);
+  }
 }
-
-.modal-overlay.hidden .modal-card {
-  transform: scale(0.92) translateY(12px);
-}
-
-.modal-x-btn {
-  position: absolute;
-  top: 1rem;
-  right: 1.2rem;
-  background: transparent;
-  border: none;
-  font-size: 1.5rem;
-  color: #94a3b8;
-  cursor: pointer;
-  line-height: 1;
-  padding: 4px;
-  border-radius: 8px;
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.modal-x-btn:hover {
-  color: var(--text-primary);
-  transform: scale(1.1);
-}
-
-.modal-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 14px;
-  background: rgba(224, 242, 254, 0.85);
-  border: 1px solid rgba(125, 211, 252, 0.6);
-  border-radius: 9999px;
-  font-size: 0.84rem;
-  color: var(--accent-sky-deep);
-  margin-bottom: 1.1rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.modal-badge-icon {
-  font-size: 0.95rem;
-}
-
-.modal-title {
-  font-size: 1.28rem;
-  font-weight: 700;
-  color: #0f172a;
-  line-height: 1.45;
-  margin-bottom: 0.6rem;
-  word-break: keep-all;
-  letter-spacing: -0.01em;
-}
-
-.modal-description {
-  font-size: 0.92rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
-  margin-bottom: 1.6rem;
-  word-break: keep-all;
-}
-
-.modal-actions {
-  display: flex;
-  width: 100%;
-}
-
-.modal-close-btn {
-  width: 100%;
-  padding: 0.82rem 1.5rem;
-  background: linear-gradient(135deg, #7dd3fc, #38bdf8);
-  border: none;
-  border-radius: 14px;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 0.98rem;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-}
-
-.modal-close-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.45);
-  filter: brightness(1.03);
-}
-
-.modal-close-btn:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 8px rgba(56, 189, 248, 0.3);
-}
-
