@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   
   <!-- 보안 설정 (Security Policy) -->
@@ -11,6 +11,7 @@
   <meta http-equiv="Content-Security-Policy" content="
     default-src 'self';
     img-src 'self' data:;
+    media-src 'self';
     style-src 'self' 'unsafe-inline';
     script-src 'self';
     font-src 'self';
@@ -24,55 +25,95 @@
   <meta name="description" content="Sand Whale의 공식 링크 모음 페이지입니다.">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=20261228_v6">
+  <link rel="stylesheet" href="assets/css/style.css?v=20270101_v7">
 </head>
 <body>
 
   <main class="page-container" role="main">
-    
-    <!-- 1. 프로필 영역 (순서: 프로필 이미지 -> 이름 -> 한줄 소개) -->
-    <header class="profile-section" aria-label="프로필 정보">
-      
-      <!-- [1] 프로필 이미지 (3개 아케인풍 Sand Whale 이미지 시네마틱 애니메이션 전환) -->
-      <div class="profile-avatar-frame" title="클릭하면 다음 장면으로 전환됩니다" role="region" aria-label="Sand Whale 애니메이션 프로필 슬라이더">
-        <div class="profile-slider" id="profileSlider">
-          <img src="assets/images/sand_whale_arcane_1.jpg" alt="아케인풍 듄 모티브 Sand Whale 1 - 노을 사막을 가르는 부상" class="profile-slide slide-motion-1 active" id="slide-0">
-          <img src="assets/images/sand_whale_arcane_2.jpg" alt="아케인풍 듄 모티브 Sand Whale 2 - 스파이스 폭풍 속 유영" class="profile-slide slide-motion-2" id="slide-1">
-          <img src="assets/images/sand_whale_arcane_3.jpg" alt="아케인풍 듄 모티브 Sand Whale 3 - 두 개의 달 아래 밤사막의 리바이어던" class="profile-slide slide-motion-3" id="slide-2">
-          <!-- 떠다니는 스파이스 & 마법공학 입자 오버레이 -->
-          <div class="spice-particles" aria-hidden="true">
-            <span class="spice-mote mote-1"></span>
-            <span class="spice-mote mote-2"></span>
-            <span class="spice-mote mote-3"></span>
-            <span class="spice-mote mote-4"></span>
-            <span class="spice-mote mote-5"></span>
-            <span class="spice-mote mote-6"></span>
+    <div class="layout-shell">
+
+      <!-- 1. 프로필 & 시네마틱 모래고래 애니메이션 영역 (모바일: 상단 풀블리드 / PC: 좌측 Sticky 포털) -->
+      <header class="profile-section" aria-label="프로필 정보">
+        
+        <div class="hero-cinema-stage" id="heroCinemaStage">
+          <div class="hero-video-viewport" id="heroVideoViewport">
+            <video
+              id="heroVideo"
+              class="hero-video"
+              src="assets/video/sand_whale_sunset.mp4"
+              poster="assets/images/sand_whale_arcane_1.jpg"
+              autoplay
+              muted
+              loop
+              playsinline
+              webkit-playsinline
+              preload="metadata"
+              disablepictureinpicture
+              controlslist="nodownload noplaybackrate"
+              aria-label="저녁 노을 사막 위를 유영하는 모래고래 시네마틱 애니메이션"
+            ></video>
+
+            <!-- 로딩/저전력/데이터절약/동작줄이기 폴백 포스터 -->
+            <img
+              src="assets/images/sand_whale_arcane_1.jpg"
+              alt="노을 사막을 가르는 모래고래"
+              class="hero-poster-fallback"
+              id="heroPosterFallback"
+              aria-hidden="true"
+            >
+
+            <!-- 시네마틱 비네팅 & 페더 블렌딩 오버레이 -->
+            <div class="hero-cinematic-vignette" aria-hidden="true"></div>
+
+            <!-- 떠다니는 스파이스 & 마법공학 입자 오버레이 (2.5D 깊이감) -->
+            <div class="spice-particles" aria-hidden="true">
+              <span class="spice-mote mote-1"></span>
+              <span class="spice-mote mote-2"></span>
+              <span class="spice-mote mote-3"></span>
+              <span class="spice-mote mote-4"></span>
+              <span class="spice-mote mote-5"></span>
+              <span class="spice-mote mote-6"></span>
+            </div>
+
+            <!-- 미니멀 글래스 재생/일시정지 토글 버튼 (모바일 44x44px 터치 타겟) -->
+            <button
+              type="button"
+              id="videoToggleBtn"
+              class="video-toggle-btn"
+              aria-label="배경 애니메이션 일시정지"
+              aria-pressed="false"
+              title="애니메이션 일시정지 / 재생"
+            >
+              <span class="video-toggle-pill" aria-hidden="true">
+                <svg class="icon-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="6" y="4" width="4.5" height="16" rx="1.5"></rect>
+                  <rect x="13.5" y="4" width="4.5" height="16" rx="1.5"></rect>
+                </svg>
+                <svg class="icon-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="7,4 20,12 7,20"></polygon>
+                </svg>
+              </span>
+            </button>
           </div>
         </div>
-      </div>
 
-      <!-- 슬라이드 인디케이터 (3개 점) -->
-      <div class="profile-indicators" role="tablist" aria-label="프로필 이미지 선택">
-        <button type="button" class="indicator-dot active" data-index="0" role="tab" aria-selected="true" aria-label="1번째 장면 보기"></button>
-        <button type="button" class="indicator-dot" data-index="1" role="tab" aria-selected="false" aria-label="2번째 장면 보기"></button>
-        <button type="button" class="indicator-dot" data-index="2" role="tab" aria-selected="false" aria-label="3번째 장면 보기"></button>
-      </div>
+        <!-- 브랜드 이름 & 한줄 소개 -->
+        <div class="profile-identity">
+          <h1 class="profile-name">
+            Sand Whale
+            <span class="badge-symbol" title="인증">✦</span>
+          </h1>
 
-      <!-- [2] 이름 -->
-      <h1 class="profile-name">
-        Sand Whale
-        <span class="badge-symbol" title="인증">✦</span>
-      </h1>
+          <p class="profile-bio">
+            반갑습니다. 김종욱입니다.
+          </p>
+        </div>
 
-      <!-- [3] 한줄 소개 -->
-      <p class="profile-bio">
-        반갑습니다. 김종욱입니다.
-      </p>
+      </header>
 
-    </header>
-
-    <!-- 2. 링크 목록 영역 (그룹별 배치: Products, Personal) -->
-    <section class="links-section" id="linksContainer" aria-label="공식 링크 목록">
+      <!-- 2. 우측(PC) / 하단(모바일): 링크 목록 및 푸터 -->
+      <div class="content-column">
+        <section class="links-section" id="linksContainer" aria-label="공식 링크 목록">
       
       <!-- Products 그룹 -->
       <div class="link-group" id="group-products">
@@ -186,14 +227,16 @@
         </div>
       </div>
 
-    </section>
+        </section>
 
-    <!-- 푸터 -->
-    <footer class="page-footer">
-      <div class="footer-divider" aria-hidden="true"></div>
-      <p>© 2026 <span>Sand Whale</span>. All rights reserved.</p>
-    </footer>
+        <!-- 푸터 -->
+        <footer class="page-footer">
+          <div class="footer-divider" aria-hidden="true"></div>
+          <p>© 2026 <span>Sand Whale</span>. All rights reserved.</p>
+        </footer>
+      </div>
 
+    </div>
   </main>
 
   <!-- 미등록 링크 클릭 시 안내 토스트 알림 -->
@@ -203,7 +246,7 @@
   </div>
 
   <!-- JavaScript Config & Logic -->
-  <script src="assets/js/config.js?v=20261228_v6"></script>
-  <script src="assets/js/main.js?v=20261228_v6"></script>
+  <script src="assets/js/config.js?v=20270101_v7"></script>
+  <script src="assets/js/main.js?v=20270101_v7"></script>
 </body>
 </html>

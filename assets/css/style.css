@@ -1,9 +1,9 @@
 /* ==========================================================================
    Sand Whale - Link Collection Page Styles
-   Theme: Dune × Arcane Obsidian Desert Glassmorphism
-   - Deep Desert Night Canvas with Spice Gold & Hextech Cyan Ambient Glows
-   - Enlarged Animated Sand Whale Portal Avatar
-   - Architectural Frosted Glass Link Cards
+   Theme: Dune × Arcane Obsidian Desert Glassmorphism (PC × Mobile Adaptive)
+   - Mobile (< 640px): Edge-to-Edge Full-Bleed Cinematic Hero + Feather Blending
+   - Tablet (640px–1023px): Centered 16:9 Cinema Showcase Portal
+   - Desktop (>= 1024px): Wide Split Cinema View (Sticky Left Portal / Right Links)
    ========================================================================== */
 
 :root {
@@ -11,7 +11,7 @@
   --bg-base: #070b14;
   --bg-gradient: radial-gradient(circle at 50% 0%, #131f38 0%, #0a101f 48%, #070a12 100%);
   --glow-hextech: rgba(56, 189, 248, 0.22);
-  --glow-spice: rgba(245, 158, 11, 0.16);
+  --glow-spice: rgba(245, 158, 11, 0.18);
 
   /* 카드 색상: 옵시디언 글래스 */
   --card-bg: rgba(15, 23, 42, 0.66);
@@ -42,6 +42,7 @@
 
 html, body {
   min-height: 100%;
+  min-height: 100dvh;
   font-family: var(--font-family);
   background-color: var(--bg-base);
   background-image: var(--bg-gradient);
@@ -50,7 +51,8 @@ html, body {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 3.25rem 1.25rem 4rem;
+  /* 모바일 풀블리드 히어로를 위해 상단·좌우 패딩 제거 */
+  padding: 0 0 calc(3.25rem + env(safe-area-inset-bottom, 0px));
   overflow-x: hidden;
   position: relative;
   -webkit-font-smoothing: antialiased;
@@ -107,20 +109,34 @@ body::after {
   }
 }
 
-/* Main Container */
+/* ==========================================================================
+   MAIN CONTAINER & ADAPTIVE LAYOUT SHELL
+   ========================================================================== */
 .page-container {
   width: 100%;
-  max-width: 470px;
+  max-width: 100%;
   margin: 0 auto;
   position: relative;
   z-index: 1;
+}
+
+.layout-shell {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.content-column {
+  width: 100%;
+  padding: 0 1.15rem;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
 /* ==========================================================================
-   PROFILE SECTION
+   PROFILE & CINEMATIC HERO VIDEO SECTION (Mobile-First Full-Bleed)
    ========================================================================== */
 .profile-section {
   display: flex;
@@ -128,107 +144,128 @@ body::after {
   align-items: center;
   text-align: center;
   width: 100%;
-  margin-bottom: 2.6rem;
+  margin-bottom: 1.75rem;
 }
 
-/* Enlarged Animated Sand Whale Portal Avatar */
-.profile-avatar-frame {
-  position: relative;
-  width: 184px;
-  height: 184px;
-  margin-bottom: 1.45rem;
-  border-radius: 50%;
-  padding: 4px;
-  background: linear-gradient(135deg, #f59e0b 0%, #fde68a 26%, #38bdf8 64%, #0284c7 100%);
-  box-shadow:
-    0 16px 44px rgba(56, 189, 248, 0.28),
-    0 8px 26px rgba(245, 158, 11, 0.2),
-    0 0 0 1px rgba(255, 255, 255, 0.12);
-  cursor: pointer;
-  overflow: visible;
-  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.45s ease;
-  animation: avatarFloat 6s ease-in-out infinite;
-}
-
-.profile-avatar-frame::before {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    rgba(251, 191, 36, 0.85),
-    rgba(56, 189, 248, 0.9),
-    rgba(14, 165, 233, 0.25),
-    rgba(245, 158, 11, 0.8),
-    rgba(56, 189, 248, 0.9),
-    rgba(251, 191, 36, 0.85)
-  );
-  filter: blur(12px);
-  opacity: 0.52;
-  z-index: -1;
-  animation: ringOrbit 10s linear infinite;
-}
-
-.profile-avatar-frame:hover {
-  transform: scale(1.045) translateY(-2px);
-  box-shadow:
-    0 20px 52px rgba(56, 189, 248, 0.38),
-    0 10px 32px rgba(245, 158, 11, 0.28),
-    0 0 0 1px rgba(254, 243, 199, 0.28);
-}
-
-.profile-slider {
+.hero-cinema-stage {
   position: relative;
   width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  overflow: hidden;
-  background-color: #0b1120;
-  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.55);
+  --parallax-x: 0px;
+  --parallax-y: 0px;
 }
 
-.profile-slide {
+.hero-video-viewport {
+  position: relative;
+  width: 100%;
+  /* 모바일 첫 화면(Above the Fold)에 영상 + 프로필 + 첫 링크 카드가 함께 보이도록 비율 최적화 */
+  height: clamp(235px, 60vw, 285px);
+  overflow: hidden;
+  background-color: var(--bg-base);
+  /* 모바일 하단 페더 블렌딩 마스크: 밤사막 배경에 경계 없이 녹아듦 */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 62%,
+    rgba(0, 0, 0, 0.5) 84%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 62%,
+    rgba(0, 0, 0, 0.5) 84%,
+    transparent 100%
+  );
+}
+
+/* Video & Poster Fallback Layers */
+.hero-video,
+.hero-poster-fallback {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  opacity: 0;
-  transform: scale(1.12);
-  transition: opacity 1.1s ease-in-out;
-  pointer-events: none;
+  /* 우측 하단 워터마크 자연 제거 및 고래 중심 구도 보정 */
+  object-position: center 42%;
+  transform: scale(1.09) translate3d(var(--parallax-x), var(--parallax-y), 0);
+  filter: contrast(1.05) saturate(1.08) brightness(0.92);
   will-change: transform, opacity;
+  pointer-events: none;
 }
 
-.profile-slide.active {
+.hero-video {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.hero-video.is-ready {
   opacity: 1;
-  pointer-events: auto;
 }
 
-.profile-slide.active.slide-motion-1 {
-  animation: whaleSwim1 5.2s ease-in-out infinite alternate;
+.hero-poster-fallback {
+  z-index: 0;
+  opacity: 1;
+  transition: opacity 0.8s ease;
 }
 
-.profile-slide.active.slide-motion-2 {
-  animation: whaleSwim2 5.2s ease-in-out infinite alternate;
+.hero-video-viewport.video-active .hero-poster-fallback {
+  opacity: 0;
 }
 
-.profile-slide.active.slide-motion-3 {
-  animation: whaleSwim3 5.2s ease-in-out infinite alternate;
+.hero-video-viewport.is-fallback .hero-video {
+  opacity: 0;
 }
 
-/* Spice & Hextech Particle Overlay inside Avatar */
+.hero-video-viewport.is-fallback .hero-poster-fallback {
+  opacity: 1;
+  animation: posterBreath 14s ease-in-out infinite alternate;
+}
+
+@keyframes posterBreath {
+  0% {
+    transform: scale(1.06) translate3d(-1%, 0.5%, 0);
+  }
+  100% {
+    transform: scale(1.13) translate3d(1%, -1%, 0);
+  }
+}
+
+/* 시네마틱 비네팅 & 노을-옵시디언 톤 블렌딩 오버레이 */
+.hero-cinematic-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 45%, rgba(7, 11, 20, 0.55) 100%),
+    linear-gradient(
+      to bottom,
+      rgba(7, 11, 20, 0.36) 0%,
+      transparent 22%,
+      transparent 60%,
+      rgba(7, 11, 20, 0.86) 100%
+    );
+  animation: cinemaBreath 9.5s ease-in-out infinite alternate;
+}
+
+@keyframes cinemaBreath {
+  0% {
+    opacity: 0.86;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Spice & Hextech Particle Overlay (2.5D Depth over Video) */
 .spice-particles {
   position: absolute;
   inset: 0;
-  border-radius: 50%;
   pointer-events: none;
   overflow: hidden;
-  z-index: 2;
-  background: radial-gradient(circle at 50% 50%, transparent 60%, rgba(7, 11, 20, 0.36) 100%);
+  z-index: 3;
 }
 
 .spice-mote {
@@ -241,106 +278,61 @@ body::after {
 .mote-1 {
   width: 4px;
   height: 4px;
-  left: 22%;
-  bottom: 14%;
+  left: 18%;
+  bottom: 22%;
   background: #fde68a;
   box-shadow: 0 0 8px #f59e0b;
-  animation: spiceDrift 4.2s ease-in-out infinite 0s;
+  animation: spiceDrift 4.8s ease-in-out infinite 0s;
 }
 
 .mote-2 {
   width: 3px;
   height: 3px;
-  left: 68%;
-  bottom: 20%;
+  left: 72%;
+  bottom: 26%;
   background: #7dd3fc;
   box-shadow: 0 0 8px #38bdf8;
-  animation: spiceDrift 3.8s ease-in-out infinite 0.9s;
+  animation: spiceDrift 4.2s ease-in-out infinite 0.9s;
 }
 
 .mote-3 {
   width: 4.5px;
   height: 4.5px;
-  left: 46%;
-  bottom: 10%;
+  left: 44%;
+  bottom: 18%;
   background: #fcd34d;
   box-shadow: 0 0 9px #f59e0b;
-  animation: spiceDrift 4.8s ease-in-out infinite 1.7s;
+  animation: spiceDrift 5.4s ease-in-out infinite 1.7s;
 }
 
 .mote-4 {
   width: 3px;
   height: 3px;
-  left: 78%;
-  bottom: 30%;
+  left: 82%;
+  bottom: 34%;
   background: #bae6fd;
   box-shadow: 0 0 7px #38bdf8;
-  animation: spiceDrift 4.0s ease-in-out infinite 2.4s;
+  animation: spiceDrift 4.4s ease-in-out infinite 2.4s;
 }
 
 .mote-5 {
   width: 3.5px;
   height: 3.5px;
-  left: 30%;
-  bottom: 26%;
+  left: 28%;
+  bottom: 32%;
   background: #7dd3fc;
   box-shadow: 0 0 8px #0ea5e9;
-  animation: spiceDrift 4.5s ease-in-out infinite 3.1s;
+  animation: spiceDrift 5.0s ease-in-out infinite 3.1s;
 }
 
 .mote-6 {
   width: 3px;
   height: 3px;
-  left: 58%;
-  bottom: 16%;
+  left: 60%;
+  bottom: 20%;
   background: #fef08a;
   box-shadow: 0 0 8px #eab308;
-  animation: spiceDrift 3.6s ease-in-out infinite 1.2s;
-}
-
-@keyframes avatarFloat {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
-
-@keyframes ringOrbit {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes whaleSwim1 {
-  0% {
-    transform: scale(1.04) translate(-2%, 2%);
-  }
-  100% {
-    transform: scale(1.14) translate(2%, -3%);
-  }
-}
-
-@keyframes whaleSwim2 {
-  0% {
-    transform: scale(1.06) translate(3%, 1%);
-  }
-  100% {
-    transform: scale(1.15) translate(-3%, -2%);
-  }
-}
-
-@keyframes whaleSwim3 {
-  0% {
-    transform: scale(1.05) translate(-2%, -1%);
-  }
-  100% {
-    transform: scale(1.13) translate(2%, 2%);
-  }
+  animation: spiceDrift 4.0s ease-in-out infinite 1.2s;
 }
 
 @keyframes spiceDrift {
@@ -349,53 +341,93 @@ body::after {
     opacity: 0;
   }
   25% {
-    opacity: 0.92;
+    opacity: 0.88;
   }
   75% {
-    opacity: 0.72;
+    opacity: 0.65;
   }
   100% {
-    transform: translate(14px, -58px) scale(1.15);
+    transform: translate(16px, -68px) scale(1.15);
     opacity: 0;
   }
 }
 
-/* Dots indicator for the 3 scenes */
-.profile-indicators {
-  display: flex;
-  gap: 8px;
-  margin-top: -0.2rem;
-  margin-bottom: 1.2rem;
-}
-
-.indicator-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  border: none;
+/* 미니멀 글래스 재생/일시정지 토글 버튼 (모바일 44x44px 터치 영역 보장) */
+.video-toggle-btn {
+  position: absolute;
+  top: calc(0.55rem + env(safe-area-inset-top, 0px));
+  right: 0.55rem;
+  z-index: 6;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  background-color: rgba(148, 163, 184, 0.35);
-  transition: all 0.35s ease;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.indicator-dot:hover {
-  background-color: rgba(251, 191, 36, 0.65);
+.video-toggle-pill {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(248, 250, 252, 0.88);
+  background: rgba(7, 11, 20, 0.54);
+  border: 1px solid rgba(254, 243, 199, 0.24);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
-.indicator-dot.active {
-  width: 22px;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, #fbbf24, #38bdf8);
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+.video-toggle-btn:hover .video-toggle-pill,
+.video-toggle-btn:focus-visible .video-toggle-pill {
+  background: rgba(15, 23, 42, 0.82);
+  border-color: rgba(251, 191, 36, 0.6);
+  color: var(--accent-gold-soft);
+  transform: scale(1.06);
+}
+
+.video-toggle-btn:active .video-toggle-pill {
+  transform: scale(0.95);
+}
+
+.video-toggle-btn .icon-play {
+  display: none;
+  margin-left: 1px;
+}
+
+.video-toggle-btn.is-paused .icon-pause {
+  display: none;
+}
+
+.video-toggle-btn.is-paused .icon-play {
+  display: block;
+}
+
+/* Profile Identity Block (모바일에서 히어로 하단 페더 위로 자연스럽게 오버랩) */
+.profile-identity {
+  position: relative;
+  z-index: 4;
+  margin-top: -2.25rem;
+  padding: 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 /* Profile Name - Dune Gold to Ice White Metallic Display */
 .profile-name {
-  font-size: 1.85rem;
+  font-size: 1.75rem;
   font-weight: 800;
   letter-spacing: 0.02em;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.55rem;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -403,7 +435,7 @@ body::after {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 2px 14px rgba(56, 189, 248, 0.2));
+  filter: drop-shadow(0 3px 16px rgba(7, 11, 20, 0.85));
 }
 
 .profile-name .badge-symbol {
@@ -417,18 +449,18 @@ body::after {
 
 /* Profile Bio (한줄 소개) - Obsidian Frosted Pill */
 .profile-bio {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 500;
   line-height: 1.5;
   color: var(--text-secondary);
-  background: rgba(15, 23, 42, 0.58);
-  border: 1px solid rgba(251, 191, 36, 0.22);
-  padding: 0.5rem 1.3rem;
+  background: rgba(15, 23, 42, 0.64);
+  border: 1px solid rgba(251, 191, 36, 0.24);
+  padding: 0.45rem 1.25rem;
   border-radius: 9999px;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   box-shadow:
-    0 6px 20px rgba(0, 0, 0, 0.25),
+    0 6px 20px rgba(0, 0, 0, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
   letter-spacing: 0.015em;
 }
@@ -440,14 +472,14 @@ body::after {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.75rem;
 }
 
 .link-group {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.8rem;
 }
 
 /* Architectural Dune × Arcane Group Header */
@@ -486,23 +518,23 @@ body::after {
 .group-cards {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 0.85rem;
   width: 100%;
 }
 
-/* Individual Link Card - Obsidian Frosted Glass */
+/* Individual Link Card - Obsidian Frosted Glass (모바일 GPU 최적화 blur 12px) */
 .link-card {
   display: flex;
   align-items: center;
   width: 100%;
-  padding: 0.95rem 1.15rem;
+  padding: 0.9rem 1.05rem;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: 20px;
   text-decoration: none;
   color: inherit;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition: var(--transition-smooth);
   position: relative;
   overflow: hidden;
@@ -510,9 +542,10 @@ body::after {
     0 8px 24px rgba(0, 0, 0, 0.32),
     inset 0 1px 0 rgba(255, 255, 255, 0.07);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* Luminous Gold-Cyan Sheen Sweep on Hover */
+/* Luminous Gold-Cyan Sheen Sweep on Hover (Pointer Devices) */
 .link-card::before {
   content: "";
   position: absolute;
@@ -529,32 +562,60 @@ body::after {
   pointer-events: none;
 }
 
-.link-card:hover::before {
-  transform: translateX(110%);
-}
-
-.link-card:hover,
 .link-card:focus-visible {
-  transform: translateY(-3px) scale(1.01);
   background: var(--card-bg-hover);
   border-color: var(--card-border-hover);
-  box-shadow:
-    0 14px 32px rgba(0, 0, 0, 0.45),
-    0 0 22px rgba(56, 189, 248, 0.16),
-    inset 0 1px 0 rgba(254, 243, 199, 0.16);
   outline: none;
 }
 
 .link-card:active {
-  transform: translateY(-1px) scale(0.995);
+  transform: scale(0.985);
+  background: var(--card-bg-hover);
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link-card:hover::before {
+    transform: translateX(110%);
+  }
+
+  .link-card:hover {
+    transform: translateY(-3px) scale(1.01);
+    background: var(--card-bg-hover);
+    border-color: var(--card-border-hover);
+    box-shadow:
+      0 14px 32px rgba(0, 0, 0, 0.45),
+      0 0 22px rgba(56, 189, 248, 0.16),
+      inset 0 1px 0 rgba(254, 243, 199, 0.16);
+  }
+
+  .link-card:hover .link-thumb-wrapper {
+    transform: scale(1.07) rotate(-1.5deg);
+    border-color: rgba(251, 191, 36, 0.55);
+  }
+
+  .link-card:hover .link-title {
+    color: var(--accent-cyan-soft);
+  }
+
+  .link-card:hover .link-description {
+    color: var(--text-secondary);
+  }
+
+  .link-card:hover .link-arrow {
+    transform: translateX(3px);
+    color: var(--accent-gold);
+    background: rgba(251, 191, 36, 0.1);
+    border-color: rgba(251, 191, 36, 0.35);
+  }
 }
 
 /* Link Representative Icon Thumbnail */
 .link-thumb-wrapper {
   flex-shrink: 0;
-  width: 54px;
-  height: 54px;
-  border-radius: 15px;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -562,13 +623,8 @@ body::after {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
-  margin-right: 1.05rem;
+  margin-right: 0.95rem;
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease;
-}
-
-.link-card:hover .link-thumb-wrapper {
-  transform: scale(1.07) rotate(-1.5deg);
-  border-color: rgba(251, 191, 36, 0.55);
 }
 
 .link-thumb {
@@ -585,11 +641,11 @@ body::after {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
 }
 
 .link-title {
-  font-size: 1.03rem;
+  font-size: 1rem;
   font-weight: 650;
   color: var(--text-primary);
   white-space: nowrap;
@@ -599,12 +655,8 @@ body::after {
   transition: color 0.25s ease;
 }
 
-.link-card:hover .link-title {
-  color: var(--accent-cyan-soft);
-}
-
 .link-description {
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -614,14 +666,10 @@ body::after {
   transition: color 0.25s ease;
 }
 
-.link-card:hover .link-description {
-  color: var(--text-secondary);
-}
-
 /* Link Arrow Chevron in Subtle Glass Circle */
 .link-arrow {
   flex-shrink: 0;
-  margin-left: 0.75rem;
+  margin-left: 0.7rem;
   width: 30px;
   height: 30px;
   border-radius: 50%;
@@ -634,19 +682,12 @@ body::after {
   transition: transform 0.3s ease, color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
 }
 
-.link-card:hover .link-arrow {
-  transform: translateX(3px);
-  color: var(--accent-gold);
-  background: rgba(251, 191, 36, 0.1);
-  border-color: rgba(251, 191, 36, 0.35);
-}
-
 /* ==========================================================================
    FOOTER & TOAST NOTICE
    ========================================================================== */
 .page-footer {
   width: 100%;
-  margin-top: 3.2rem;
+  margin-top: 2.8rem;
   text-align: center;
   font-size: 0.8rem;
   color: #64748b;
@@ -671,7 +712,7 @@ body::after {
 /* Toast notification */
 .toast-notice {
   position: fixed;
-  bottom: 2rem;
+  bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%) translateY(100px);
   background: rgba(15, 23, 42, 0.92);
@@ -713,45 +754,204 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   RESPONSIVE & REDUCED MOTION
+   TABLET BREAKPOINT (640px – 1023px): Centered 16:9 Cinema Showcase Portal
    ========================================================================== */
-@media (max-width: 420px) {
+@media (min-width: 640px) {
   html, body {
-    padding: 2.5rem 1rem 3.5rem;
+    padding: 2.75rem 1.75rem 4rem;
   }
 
-  .profile-avatar-frame {
-    width: 166px;
-    height: 166px;
+  .page-container {
+    max-width: 560px;
+  }
+
+  .profile-section {
+    margin-bottom: 2.25rem;
+  }
+
+  .hero-cinema-stage {
+    padding: 3px;
+    border-radius: 28px;
+    background: linear-gradient(
+      135deg,
+      rgba(251, 191, 36, 0.55) 0%,
+      rgba(254, 243, 199, 0.22) 32%,
+      rgba(56, 189, 248, 0.5) 72%,
+      rgba(14, 165, 233, 0.25) 100%
+    );
+    box-shadow:
+      0 22px 54px rgba(0, 0, 0, 0.52),
+      0 0 38px rgba(56, 189, 248, 0.16),
+      0 0 28px rgba(245, 158, 11, 0.14);
+  }
+
+  .hero-cinema-stage::before {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    border-radius: 34px;
+    background: linear-gradient(
+      135deg,
+      rgba(245, 158, 11, 0.24),
+      rgba(56, 189, 248, 0.26),
+      rgba(251, 191, 36, 0.16)
+    );
+    filter: blur(22px);
+    opacity: 0.65;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .hero-video-viewport {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 25px;
+    -webkit-mask-image: none;
+    mask-image: none;
+    box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.45);
+  }
+
+  .hero-cinematic-vignette {
+    background:
+      radial-gradient(ellipse at 50% 45%, transparent 52%, rgba(7, 11, 20, 0.46) 100%),
+      linear-gradient(to bottom, rgba(7, 11, 20, 0.18) 0%, transparent 20%, transparent 72%, rgba(7, 11, 20, 0.56) 100%);
+  }
+
+  .video-toggle-btn {
+    top: 0.55rem;
+    right: 0.55rem;
+  }
+
+  .profile-identity {
+    margin-top: 1.5rem;
+    padding: 0;
   }
 
   .profile-name {
-    font-size: 1.65rem;
+    font-size: 1.95rem;
+  }
+
+  .profile-bio {
+    font-size: 0.96rem;
+    padding: 0.52rem 1.35rem;
+  }
+
+  .content-column {
+    padding: 0;
   }
 
   .link-card {
-    padding: 0.88rem 1rem;
+    padding: 0.98rem 1.18rem;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
   }
 
   .link-thumb-wrapper {
-    width: 48px;
-    height: 48px;
-    margin-right: 0.9rem;
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    margin-right: 1.05rem;
+  }
+
+  .link-title {
+    font-size: 1.03rem;
+  }
+
+  .link-description {
+    font-size: 0.85rem;
   }
 }
 
+/* ==========================================================================
+   DESKTOP BREAKPOINT (>= 1024px): Wide Split Cinema View (2-Column Adaptive)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  html, body {
+    padding: 3.5rem 2.5rem 4rem;
+    align-items: center;
+  }
+
+  .page-container {
+    max-width: 1040px;
+  }
+
+  .layout-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 3.25rem;
+    align-items: start;
+  }
+
+  /* 좌측: Sticky 시네마틱 모래고래 포털 + 브랜드 프로필 */
+  .profile-section {
+    position: sticky;
+    top: 3.5rem;
+    margin-bottom: 0;
+    padding-top: 0.35rem;
+  }
+
+  .hero-cinema-stage {
+    border-radius: 30px;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+  }
+
+  .hero-cinema-stage:hover {
+    box-shadow:
+      0 26px 64px rgba(0, 0, 0, 0.58),
+      0 0 46px rgba(56, 189, 248, 0.24),
+      0 0 34px rgba(245, 158, 11, 0.2);
+  }
+
+  .hero-video-viewport {
+    border-radius: 27px;
+  }
+
+  .profile-identity {
+    margin-top: 1.75rem;
+  }
+
+  .profile-name {
+    font-size: 2.15rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .profile-bio {
+    font-size: 0.98rem;
+    padding: 0.55rem 1.45rem;
+  }
+
+  /* 우측: 링크 카드 그룹 + 푸터 */
+  .content-column {
+    align-items: stretch;
+  }
+
+  .links-section {
+    gap: 2rem;
+  }
+
+  .link-card {
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .page-footer {
+    margin-top: 2.4rem;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: REDUCED MOTION
+   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   body::before,
-  .profile-avatar-frame,
-  .profile-avatar-frame::before,
-  .profile-slide.active.slide-motion-1,
-  .profile-slide.active.slide-motion-2,
-  .profile-slide.active.slide-motion-3,
+  .hero-cinematic-vignette,
+  .hero-video-viewport.is-fallback .hero-poster-fallback,
   .spice-mote {
     animation: none;
   }
 
-  .profile-slide.active {
-    transform: scale(1);
+  .hero-video,
+  .hero-poster-fallback {
+    transform: scale(1.06);
   }
 }

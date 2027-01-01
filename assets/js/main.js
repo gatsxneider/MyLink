@@ -1,20 +1,20 @@
 /**
  * Sand Whale (모래고래) - Link Collection Main Logic
- * - Profile Image Smooth Cross-fade Animation & Indicators
- * - Grouped Links Rendering (Personal, Products) with Cute Pastel UI
+ * - Cross-Device Cinematic Hero Video Controller (Slow Motion, Smooth Reveal, Smart Pause)
+ * - Graceful Fallback for prefers-reduced-motion, saveData, and iOS Low Power Mode
+ * - Desktop-Only Soft Mouse Parallax (hover: hover & pointer: fine)
+ * - Grouped Links Rendering (Products, Personal)
  * - Security: XSS Sanitization, Safe Protocol Whitelist (http, https, mailto), Tabnabbing Prevention
- * - Interactive Feedback: Toast message when link URL is not yet configured
  */
 
 (function () {
   'use strict';
 
-  // config.js에서 설정을 불러오거나 기본값 사용 (window 프로퍼티 및 스코프 식별자 모두 지원)
+  // config.js에서 설정을 불러오거나 기본값 사용
   const config = (window.SAND_WHALE_CONFIG || (typeof SAND_WHALE_CONFIG !== 'undefined' ? SAND_WHALE_CONFIG : null)) || {
     profile: {
       name: 'Sand Whale',
-      bio: '반갑습니다. 김종욱입니다.',
-      intervalMs: 4200
+      bio: '반갑습니다. 김종욱입니다.'
     },
     groups: [
       {
@@ -90,12 +90,10 @@
     const trimmed = rawUrl.trim();
     if (trimmed === '' || trimmed === '#') return false;
 
-    // mailto: 형식 검증 (RFC 이메일 포맷 기본 검증)
     if (/^mailto:[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(?:\?.*)?$/i.test(trimmed)) {
       return true;
     }
 
-    // http 또는 https 프로토콜 검증
     try {
       const parsed = new URL(trimmed);
       return parsed.protocol === 'http:' || parsed.protocol === 'https:';
@@ -125,84 +123,177 @@
   }
 
   /* ==========================================================================
-     프로필 사진 슬라이더 (부드러운 크로스페이드 전환)
+     시네마틱 히어로 모래고래 영상 컨트롤러 (PC × Mobile 최적화)
+     - 0.8x 몽환적 슬로우 모션 & Smooth Reveal 페이드인
+     - prefers-reduced-motion / saveData / iOS 저전력 모드 Graceful Fallback
+     - IntersectionObserver & visibilitychange 기반 스마트 배터리/CPU 보호
+     - PC(마우스) 전용 2.5D 소프트 패럴랙스
      ========================================================================== */
-  function initProfileSlider() {
-    const slides = document.querySelectorAll('.profile-slide');
-    const dots = document.querySelectorAll('.indicator-dot');
-    const container = document.querySelector('.profile-avatar-frame');
-    if (!slides.length) return;
+  function initHeroCinema() {
+    const stage = document.getElementById('heroCinemaStage');
+    const viewport = document.getElementById('heroVideoViewport');
+    const video = document.getElementById('heroVideo');
+    const toggleBtn = document.getElementById('videoToggleBtn');
+    if (!stage || !viewport || !video) return;
 
-    let currentIndex = 0;
-    let autoSlideInterval = null;
-    const intervalTime = config.profile.intervalMs || 3500;
+    const SLOW_MOTION_RATE = 0.8;
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const pointerFineQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const isSaveData = Boolean(connection && connection.saveData);
 
-    function showSlide(index) {
-      currentIndex = (index + slides.length) % slides.length;
-      slides.forEach((slide, i) => {
-        if (i === currentIndex) {
-          slide.classList.add('active');
-          slide.setAttribute('aria-hidden', 'false');
-        } else {
-          slide.classList.remove('active');
-          slide.setAttribute('aria-hidden', 'true');
-        }
-      });
+    let userPaused = false;
+    let isInView = true;
 
-      dots.forEach((dot, i) => {
-        const isActive = i === currentIndex;
-        dot.classList.toggle('active', isActive);
-        dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
-      });
+    function updateToggleUI(paused) {
+      if (!toggleBtn) return;
+      toggleBtn.classList.toggle('is-paused', paused);
+      toggleBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      toggleBtn.setAttribute('aria-label', paused ? '배경 애니메이션 재생' : '배경 애니메이션 일시정지');
     }
 
-    function startAutoSlide() {
-      stopAutoSlide();
-      autoSlideInterval = setInterval(() => {
-        showSlide(currentIndex + 1);
-      }, intervalTime);
+    function enterFallbackMode() {
+      viewport.classList.add('is-fallback');
+      viewport.classList.remove('video-active');
+      video.pause();
+      updateToggleUI(true);
     }
 
-    function stopAutoSlide() {
-      if (autoSlideInterval) {
-        clearInterval(autoSlideInterval);
-        autoSlideInterval = null;
+    function markVideoReady() {
+      video.playbackRate = SLOW_MOTION_RATE;
+      viewport.classList.remove('is-fallback');
+      video.classList.add('is-ready');
+      viewport.classList.add('video-active');
+    }
+
+    function attemptPlay() {
+      video.muted = true;
+      video.playbackRate = SLOW_MOTION_RATE;
+
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            markVideoReady();
+            updateToggleUI(false);
+          })
+          .catch(() => {
+            // iOS 저전력 모드 또는 인앱 브라우저 자동재생 정책으로 차단 시 우아한 포스터 폴백
+            enterFallbackMode();
+          });
+      } else {
+        markVideoReady();
+        updateToggleUI(false);
       }
     }
 
-    // 도트 클릭 시 해당 슬라이드로 이동
-    dots.forEach((dot) => {
-      dot.addEventListener('click', (e) => {
-        const targetIdx = parseInt(e.currentTarget.dataset.index, 10);
-        if (!isNaN(targetIdx)) {
-          showSlide(targetIdx);
-          startAutoSlide();
-        }
-      });
+    video.addEventListener('loadedmetadata', () => {
+      video.playbackRate = SLOW_MOTION_RATE;
     });
 
-    // 프로필 이미지 클릭 시 다음 이미지로 바로 전환
-    if (container) {
-      container.addEventListener('click', () => {
-        showSlide(currentIndex + 1);
-        startAutoSlide();
+    video.addEventListener('playing', () => {
+      markVideoReady();
+      updateToggleUI(false);
+    });
+
+    video.addEventListener('error', () => {
+      enterFallbackMode();
+    });
+
+    // 재생/일시정지 토글 버튼
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        if (video.paused) {
+          userPaused = false;
+          attemptPlay();
+        } else {
+          userPaused = true;
+          video.pause();
+          updateToggleUI(true);
+        }
       });
-      container.addEventListener('mouseenter', stopAutoSlide);
-      container.addEventListener('mouseleave', startAutoSlide);
     }
 
-    // 탭 비활성화 시 자동 정지
+    // 동작 줄이기 또는 데이터 절약 모드 감지 시 초기 자동재생 생략 (포스터 폴백)
+    if (reducedMotionQuery.matches || isSaveData) {
+      userPaused = true;
+      enterFallbackMode();
+    } else {
+      attemptPlay();
+    }
+
+    // OS 동작 줄이기 설정이 실시간으로 변경될 때 대응
+    if (typeof reducedMotionQuery.addEventListener === 'function') {
+      reducedMotionQuery.addEventListener('change', (event) => {
+        if (event.matches) {
+          userPaused = true;
+          enterFallbackMode();
+        } else {
+          userPaused = false;
+          attemptPlay();
+        }
+      });
+    }
+
+    // 화면 밖으로 스크롤 시 자동 일시정지 (모바일 배터리·발열 보호)
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isInView = entry.isIntersecting;
+            if (!isInView) {
+              if (!video.paused) video.pause();
+            } else if (!userPaused && !document.hidden && !reducedMotionQuery.matches && !isSaveData) {
+              attemptPlay();
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      observer.observe(viewport);
+    }
+
+    // 백그라운드 탭 전환 시 자동 일시정지
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
-        stopAutoSlide();
-      } else {
-        startAutoSlide();
+        if (!video.paused) video.pause();
+      } else if (isInView && !userPaused && !reducedMotionQuery.matches && !isSaveData) {
+        attemptPlay();
       }
     });
 
-    // 초기 표시
-    showSlide(0);
-    startAutoSlide();
+    // PC(마우스) 전용 2.5D 소프트 패럴랙스
+    if (pointerFineQuery.matches && !reducedMotionQuery.matches) {
+      let rafId = null;
+      let targetX = 0;
+      let targetY = 0;
+
+      const applyParallax = () => {
+        stage.style.setProperty('--parallax-x', `${targetX.toFixed(2)}px`);
+        stage.style.setProperty('--parallax-y', `${targetY.toFixed(2)}px`);
+        rafId = null;
+      };
+
+      stage.addEventListener('mousemove', (e) => {
+        const rect = stage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const normX = (e.clientX - rect.left) / rect.width - 0.5;
+        const normY = (e.clientY - rect.top) / rect.height - 0.5;
+        targetX = normX * -12;
+        targetY = normY * -8;
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(applyParallax);
+        }
+      });
+
+      stage.addEventListener('mouseleave', () => {
+        targetX = 0;
+        targetY = 0;
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(applyParallax);
+        }
+      });
+    }
   }
 
   /* ==========================================================================
@@ -213,16 +304,14 @@
     card.className = 'link-card';
     card.id = `link-${item.id}`;
 
-    // URL 유효성 및 보안 검사
     const isSafe = isSafeUrl(item.url);
     if (isSafe) {
       card.href = item.url.trim();
-      // mailto는 같은 창에서 열리도록, 일반 웹 링크는 새 창으로 보안 옵션과 함께 오픈
       if (/^mailto:/i.test(item.url.trim())) {
         card.target = '_self';
       } else {
         card.target = '_blank';
-        card.rel = 'noopener noreferrer'; // 탭내빙 방지
+        card.rel = 'noopener noreferrer';
       }
     } else {
       card.href = '#';
@@ -270,7 +359,6 @@
     card.appendChild(content);
     card.appendChild(arrow);
 
-    // 클릭 이벤트 (주소 비어있을 때 토스트 안내)
     card.addEventListener('click', (e) => {
       if (!isSafe) {
         e.preventDefault();
@@ -282,7 +370,7 @@
   }
 
   /* ==========================================================================
-     링크 목록 렌더링 (그룹화 지원: Personal, Products)
+     링크 목록 렌더링 (그룹화 지원: Products, Personal)
      ========================================================================== */
   function renderLinks() {
     const container = document.getElementById('linksContainer');
@@ -290,7 +378,6 @@
 
     container.innerHTML = '';
 
-    // 그룹 데이터 구조 확인 (config.groups 우선, 없으면 config.links fallback)
     const groups = config.groups || (config.links ? [{ id: 'default', title: '', links: config.links }] : []);
 
     groups.forEach((group) => {
@@ -298,7 +385,6 @@
       groupWrapper.className = 'link-group';
       groupWrapper.id = `group-${group.id}`;
 
-      // 그룹 타이틀 헤더가 있는 경우 생성
       if (group.title && group.title.trim() !== '') {
         const header = document.createElement('div');
         header.className = 'group-header';
@@ -311,7 +397,6 @@
         groupWrapper.appendChild(header);
       }
 
-      // 그룹 내 링크 카드 컨테이너
       const cardsWrapper = document.createElement('div');
       cardsWrapper.className = 'group-cards';
 
@@ -342,7 +427,7 @@
      ========================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
     initProfileInfo();
-    initProfileSlider();
+    initHeroCinema();
     renderLinks();
   });
 })();
