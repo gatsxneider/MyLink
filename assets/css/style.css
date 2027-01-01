@@ -863,15 +863,15 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   DESKTOP BREAKPOINT (>= 1024px): Fullscreen Cinematic Canvas + Right Floating Panel (안 A)
+   DESKTOP BREAKPOINT (>= 1024px): Fullscreen Cinematic Canvas + Centered Floating Stack (안 B)
    - 모바일(< 640px) 및 태블릿(640px–1023px) 레이아웃은 전혀 변경하지 않음
    - PC에서는 16:9 모래고래 영상을 풀스크린 배경으로 펼치고,
-     좌측은 오픈 시네마 여백 + 좌측 하단 브랜드 타이포, 우측은 플로팅 글래스 링크 카드로 배치
+     화면 정중앙에 브랜드 프로필과 반투명 옵시디언 글래스 링크 카드를 세로 스택으로 배치
    ========================================================================== */
 @media (min-width: 1024px) {
   html, body {
     padding: 0;
-    align-items: stretch;
+    align-items: center;
   }
 
   /* 풀스크린 영상이 배경 역할을 하므로 기본 앰비언트 글로우 숨김 */
@@ -881,31 +881,31 @@ button:focus-visible {
   }
 
   .page-container {
-    max-width: 1380px;
+    max-width: 480px;
     min-height: 100vh;
-    padding: 3rem 3.5rem;
+    padding: 3.5rem 1.25rem 4rem;
     display: flex;
-    align-items: stretch;
+    flex-direction: column;
+    justify-content: center;
   }
 
   .layout-shell {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(380px, 460px);
-    gap: 3.5rem;
-    align-items: stretch;
-    min-height: calc(100vh - 6rem);
-  }
-
-  /* 좌측: 오픈 시네마 여백 + 좌측 하단 브랜드 타이포 */
-  .profile-section {
-    position: static;
-    margin-bottom: 0;
-    padding: 0 0 1.25rem;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    align-items: flex-start;
-    text-align: left;
+    align-items: center;
+    width: 100%;
+  }
+
+  /* 상단 중앙 브랜드 프로필 */
+  .profile-section {
+    position: static;
+    width: 100%;
+    margin-bottom: 2.2rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 
   /* 풀스크린 시네마 캔버스 */
@@ -933,39 +933,38 @@ button:focus-visible {
     box-shadow: none;
   }
 
-  /* 대화면 시네마틱 컬러 그레이딩 + 좌측 오픈 시네마 중심 구도 보정 + 워터마크 완전 제거 */
+  /* 대화면 시네마틱 컬러 그레이딩 + 중앙 균형 구도 + 워터마크 완전 제거 */
   .hero-video,
   .hero-poster-fallback {
-    object-position: 38% 44%;
+    object-position: center 44%;
     transform: scale(1.08) translate3d(var(--parallax-x), var(--parallax-y), 0);
     filter: contrast(1.06) saturate(1.08) brightness(0.84);
   }
 
-  /* 좌측은 맑게 열고, 우측 카드·좌측 하단 타이틀 뒤쪽만 부드럽게 어둡히는 방향성 스크림 */
+  /* 좌우 넓은 화면은 맑게 열고, 중앙 카드 스택 뒤쪽만 부드럽게 가독성을 받쳐주는 대칭 스크림 */
   .hero-cinematic-vignette {
     background:
-      linear-gradient(
-        to right,
-        rgba(7, 11, 20, 0.1) 0%,
-        rgba(7, 11, 20, 0.2) 44%,
-        rgba(7, 11, 20, 0.66) 76%,
-        rgba(7, 11, 20, 0.82) 100%
+      radial-gradient(
+        ellipse 48% 82% at 50% 50%,
+        rgba(7, 11, 20, 0.56) 0%,
+        rgba(7, 11, 20, 0.26) 65%,
+        rgba(7, 11, 20, 0.52) 100%
       ),
       linear-gradient(
         to bottom,
-        rgba(7, 11, 20, 0.34) 0%,
-        transparent 24%,
-        transparent 62%,
-        rgba(7, 11, 20, 0.78) 100%
+        rgba(7, 11, 20, 0.36) 0%,
+        transparent 22%,
+        transparent 74%,
+        rgba(7, 11, 20, 0.72) 100%
       );
   }
 
-  /* PC 풀스크린 재생/일시정지 버튼: 좌측 상단 미니멀 고정 */
+  /* PC 풀스크린 재생/일시정지 버튼: 우측 상단 미니멀 고정 */
   .video-toggle-btn {
     position: fixed;
     top: 1.5rem;
-    left: 1.75rem;
-    right: auto;
+    right: 1.75rem;
+    left: auto;
     z-index: 20;
   }
 
@@ -976,31 +975,31 @@ button:focus-visible {
     border-color: rgba(254, 243, 199, 0.26);
   }
 
-  /* 좌측 하단 시네마틱 브랜드 아이덴티티 */
+  /* 중앙 시네마틱 브랜드 아이덴티티 */
   .profile-identity {
-    position: sticky;
-    bottom: 2.5rem;
+    position: relative;
     z-index: 2;
-    margin-top: auto;
-    align-items: flex-start;
-    text-align: left;
+    margin-top: 0;
+    padding: 0;
+    align-items: center;
+    text-align: center;
   }
 
   .profile-name {
-    font-size: clamp(2.55rem, 3.6vw, 3.4rem);
-    letter-spacing: 0.015em;
-    margin-bottom: 0.85rem;
-    filter: drop-shadow(0 4px 26px rgba(7, 11, 20, 0.92));
+    font-size: 2.35rem;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.7rem;
+    filter: drop-shadow(0 4px 24px rgba(7, 11, 20, 0.92));
   }
 
   .profile-name .badge-symbol {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
   }
 
   .profile-bio {
-    font-size: 1.02rem;
-    padding: 0.58rem 1.5rem;
-    background: rgba(7, 11, 20, 0.54);
+    font-size: 0.98rem;
+    padding: 0.55rem 1.45rem;
+    background: rgba(7, 11, 20, 0.56);
     border-color: rgba(251, 191, 36, 0.32);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
@@ -1009,13 +1008,13 @@ button:focus-visible {
       inset 0 1px 0 rgba(255, 255, 255, 0.1);
   }
 
-  /* 우측: 플로팅 옵시디언 글래스 링크 카드 패널 */
+  /* 중앙 플로팅 옵시디언 글래스 링크 카드 스택 */
   .content-column {
     position: relative;
     z-index: 2;
-    justify-content: center;
-    align-items: stretch;
-    padding: 0.5rem 0;
+    width: 100%;
+    padding: 0;
+    align-items: center;
   }
 
   .links-section {
@@ -1027,8 +1026,8 @@ button:focus-visible {
   }
 
   .link-card {
-    background: rgba(11, 17, 32, 0.68);
-    border-color: rgba(254, 243, 199, 0.15);
+    background: rgba(11, 17, 32, 0.66);
+    border-color: rgba(254, 243, 199, 0.16);
     backdrop-filter: blur(20px) saturate(1.25);
     -webkit-backdrop-filter: blur(20px) saturate(1.25);
     box-shadow:
@@ -1041,7 +1040,7 @@ button:focus-visible {
   }
 
   .page-footer {
-    margin-top: 2.2rem;
+    margin-top: 2.5rem;
     color: rgba(203, 213, 225, 0.72);
     text-shadow: 0 2px 10px rgba(7, 11, 20, 0.8);
   }
