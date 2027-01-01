@@ -14,7 +14,8 @@
   const config = (window.SAND_WHALE_CONFIG || (typeof SAND_WHALE_CONFIG !== 'undefined' ? SAND_WHALE_CONFIG : null)) || {
     profile: {
       name: 'Sand Whale',
-      bio: '반갑습니다. 김종욱입니다.'
+      altName: '모래고래',
+      bio: '안녕하세요. 김종욱입니다.'
     },
     groups: [
       {
@@ -413,7 +414,26 @@
      프로필 정보 안전한 동기화 (Anti-XSS textContent 사용)
      ========================================================================== */
   function initProfileInfo() {
-    if (config.profile && config.profile.bio) {
+    if (!config.profile) return;
+
+    const primaryNameEl = document.querySelector('.brand-name-primary');
+    const secondaryNameEl = document.querySelector('.brand-name-secondary');
+    const nameContainerEl = document.querySelector('.profile-name');
+
+    if (config.profile.name && primaryNameEl) {
+      primaryNameEl.textContent = config.profile.name;
+    }
+    if (config.profile.altName && secondaryNameEl) {
+      secondaryNameEl.textContent = config.profile.altName;
+    }
+    if (nameContainerEl && config.profile.name) {
+      const label = config.profile.altName
+        ? `${config.profile.name} (${config.profile.altName})`
+        : config.profile.name;
+      nameContainerEl.setAttribute('aria-label', label);
+    }
+
+    if (config.profile.bio) {
       const bioEl = document.querySelector('.profile-bio');
       if (bioEl) {
         bioEl.textContent = config.profile.bio;

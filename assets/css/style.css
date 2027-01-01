@@ -422,29 +422,50 @@ body::after {
   align-items: center;
 }
 
-/* Profile Name - Dune Gold to Ice White Metallic Display */
+/* Profile Name - Dune Gold to Ice White Metallic Display (Morphing Crossfade) */
 .profile-name {
   font-size: 1.75rem;
   font-weight: 800;
   letter-spacing: 0.02em;
+  line-height: 1.25;
   margin-bottom: 0.55rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  display: inline-grid;
+  place-items: center;
+  filter: drop-shadow(0 3px 16px rgba(7, 11, 20, 0.85));
+}
+
+.brand-name-layer {
+  grid-area: 1 / 1;
+  white-space: nowrap;
   background: linear-gradient(135deg, #fef3c7 0%, #ffffff 48%, #bae6fd 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 3px 16px rgba(7, 11, 20, 0.85));
+  will-change: opacity, filter, transform;
+  animation: brandNameMorph 8s ease-in-out infinite;
 }
 
-.profile-name .badge-symbol {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  color: var(--accent-gold);
-  filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.65));
+.brand-name-secondary {
+  animation-delay: -4s;
+  letter-spacing: 0.06em;
+}
+
+@keyframes brandNameMorph {
+  0%, 35% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1);
+  }
+  47%, 85% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.96);
+  }
+  97%, 100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1);
+  }
 }
 
 /* Profile Bio (한줄 소개) - Obsidian Frosted Pill */
@@ -992,10 +1013,6 @@ button:focus-visible {
     filter: drop-shadow(0 4px 24px rgba(7, 11, 20, 0.92));
   }
 
-  .profile-name .badge-symbol {
-    font-size: 1.25rem;
-  }
-
   .profile-bio {
     font-size: 0.98rem;
     padding: 0.55rem 1.45rem;
@@ -1053,8 +1070,19 @@ button:focus-visible {
   body::before,
   .hero-cinematic-vignette,
   .hero-video-viewport.is-fallback .hero-poster-fallback,
-  .spice-mote {
+  .spice-mote,
+  .brand-name-layer {
     animation: none;
+  }
+
+  .brand-name-primary {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .brand-name-secondary {
+    display: none;
   }
 
   .hero-video,

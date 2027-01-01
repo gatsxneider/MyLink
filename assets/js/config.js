@@ -19,7 +19,8 @@
 window.SAND_WHALE_CONFIG = {
   profile: {
     name: 'Sand Whale',
-    bio: '반갑습니다. 김종욱입니다.',
+    altName: '모래고래',
+    bio: '안녕하세요. 김종욱입니다.',
     intervalMs: 4200 // 프로필 애니메이션 장면 전환 시간 (밀리초, 4.2초)
   },
   groups: [
