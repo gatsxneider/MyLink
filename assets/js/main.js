@@ -262,7 +262,7 @@
       }
     });
 
-    // PC(마우스) 전용 2.5D 소프트 패럴랙스
+    // PC(마우스) 전용 2.5D 소프트 패럴랙스 (풀스크린 대응)
     if (pointerFineQuery.matches && !reducedMotionQuery.matches) {
       let rafId = null;
       let targetX = 0;
@@ -274,19 +274,18 @@
         rafId = null;
       };
 
-      stage.addEventListener('mousemove', (e) => {
-        const rect = stage.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const normX = (e.clientX - rect.left) / rect.width - 0.5;
-        const normY = (e.clientY - rect.top) / rect.height - 0.5;
-        targetX = normX * -12;
-        targetY = normY * -8;
+      window.addEventListener('mousemove', (e) => {
+        if (!window.innerWidth || !window.innerHeight) return;
+        const normX = e.clientX / window.innerWidth - 0.5;
+        const normY = e.clientY / window.innerHeight - 0.5;
+        targetX = normX * -14;
+        targetY = normY * -10;
         if (!rafId) {
           rafId = window.requestAnimationFrame(applyParallax);
         }
       });
 
-      stage.addEventListener('mouseleave', () => {
+      document.addEventListener('mouseleave', () => {
         targetX = 0;
         targetY = 0;
         if (!rafId) {
